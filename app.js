@@ -6,6 +6,7 @@
 
   const STORAGE_KEY = "baguio_day_plan_v2";
   const GUIDE_SEEN_KEY = "baguio_seen_guide_v1";
+  const STATE_KEY = "baguio_ui_state_v1";
 
   let currentDay = 1;
   let userLocation = null;
@@ -16,6 +17,36 @@
   let lastTouristSpot = null;
   let activeRouteTarget = null;
   let activeRouteMode = "walk";
+  let isFullDayRoute = false;
+
+  function saveUiState() {
+    try {
+      const payload = {
+        currentDay,
+        manualOriginId: manualOriginPlace ? manualOriginPlace.id : null,
+        activeRouteTargetId: activeRouteTarget ? activeRouteTarget.id : null,
+        activeRouteMode,
+        isFullDayRoute
+      };
+      localStorage.setItem(STATE_KEY, JSON.stringify(payload));
+    } catch (_e) {}
+  }
+
+  function loadUiState() {
+    try {
+      const raw = localStorage.getItem(STATE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  function findPlaceById(id) {
+    if (!id) return null;
+    if (id === CONDO.id) return CONDO;
+    if (id === BUS_TERMINAL.id) return BUS_TERMINAL;
+    return PLACES.find((p) => p.id === id) || null;
+  }
 
   function getDefaultDayPlan() {
     return { 1: [], 2: [], 3: [] };
@@ -271,6 +302,7 @@
 
     document.getElementById("im-here-btn").addEventListener("click", () => {
       manualOriginPlace = spot;
+      saveUiState();
       updateUserMarker(spot.lat, spot.lng);
       map.setView([spot.lat, spot.lng], 16, { animate: true });
       closeSheet();
@@ -455,6 +487,7 @@
     btn.addEventListener("click", () => {
       clearRoute();
       renderDay(Number(btn.dataset.day));
+      saveUiState();
     });
   });
 
@@ -763,6 +796,7 @@
 
   locateBtn.addEventListener("click", () => {
     manualOriginPlace = null;
+    saveUiState();
     startWatchingLocation(true);
   });
 
@@ -801,12 +835,14 @@
       routeLayer = null;
     }
     activeRouteTarget = null;
+    isFullDayRoute = false;
     highlightActiveCard(null);
     setRouteMinimized(false);
     routeBannerEl.classList.add("hidden");
     commuteGuideEl.classList.add("hidden");
     routeErrorEl.classList.add("hidden");
     askFoodBtn.classList.add("hidden");
+    saveUiState();
   }
 
   clearRouteBtn.addEventListener("click", clearRoute);
@@ -824,6 +860,8 @@
   async function startRouteTo(destination, mode, options = {}) {
     activeRouteTarget = destination;
     activeRouteMode = mode;
+    isFullDayRoute = false;
+    saveUiState();
     highlightActiveCard(destination.id);
 
     routeModeBtns.forEach((btn) => {
@@ -974,6 +1012,8 @@
       routeLayer = null;
     }
     activeRouteTarget = null;
+    isFullDayRoute = true;
+    saveUiState();
     highlightActiveCard(null);
 
     const routeModeSwitchEl = document.getElementById("route-mode-switch");
@@ -1237,8 +1277,27 @@
   openGuideBtn.addEventListener("click", openWelcomeGuideSheet);
   headerGuideBtn.addEventListener("click", openWelcomeGuideSheet);
 
-  // Initial render
-  renderDay(1);
+  // Initial render & restore saved state on refresh
+  const savedUi = loadUiState();
+  const initialDay = savedUi && [1, 2, 3].includes(savedUi.currentDay) ? savedUi.currentDay : 1;
+  if (savedUi && savedUi.manualOriginId) {
+    const restoredOrigin = findPlaceById(savedUi.manualOriginId);
+    if (restoredOrigin) {
+      manualOriginPlace = restoredOrigin;
+      updateUserMarker(restoredOrigin.lat, restoredOrigin.lng);
+    }
+  }
+
+  renderDay(initialDay);
+
+  if (savedUi && savedUi.isFullDayRoute && (dayPlan[initialDay] || []).length >= 2) {
+    connectAllDaySpots();
+  } else if (savedUi && savedUi.activeRouteTargetId) {
+    const restoredTarget = findPlaceById(savedUi.activeRouteTargetId);
+    if (restoredTarget) {
+      startRouteTo(restoredTarget, savedUi.activeRouteMode || "walk", { askFoodAfter: false });
+    }
+  }
 
   try {
     if (!localStorage.getItem(GUIDE_SEEN_KEY)) {
