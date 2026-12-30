@@ -209,11 +209,34 @@ body {
 }
 
 .route-banner.minimized {
-  padding: 10px 12px;
+  padding: 6px 10px;
+}
+
+.route-banner.minimized .route-banner-top {
+  align-items: center;
+}
+
+.route-banner.minimized .route-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.route-banner.minimized .route-info strong {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .route-banner.minimized .route-stats {
-  margin-top: 4px;
+  display: none;
+}
+
+.route-banner.minimized .btn-small-close {
+  min-height: 36px;
+  min-width: 68px;
+  padding: 4px 10px;
+  font-size: 14px;
 }
 
 .route-banner-top {
