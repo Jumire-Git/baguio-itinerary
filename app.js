@@ -70,8 +70,6 @@
   const routeModeBtns = document.querySelectorAll("[data-switch-mode]");
   const commuteGuideEl = document.getElementById("commute-guide");
   const routeErrorEl = document.getElementById("route-error");
-  const gmapsBackupBtn = document.getElementById("gmaps-backup-btn");
-  const gmapsTrafficBtn = document.getElementById("gmaps-traffic-btn");
   const askFoodBtn = document.getElementById("ask-food-btn");
   const clearRouteBtn = document.getElementById("clear-route-btn");
 
@@ -856,8 +854,6 @@
     routeTitleEl.textContent = `${modeLabel} → ${destination.name}`;
     routeStatsEl.innerHTML = `<span class="stat-chip stat-chip-muted">Loading route...</span>`;
     routeErrorEl.classList.add("hidden");
-    gmapsBackupBtn.href = buildGoogleMapsUrl(origin.lat, origin.lng, destination.lat, destination.lng, mode);
-    gmapsTrafficBtn.href = `https://www.google.com/maps/@${destination.lat},${destination.lng},15z/data=!5m1!1e1`;
 
     if (mode === "jeep" && destination.commute) {
       commuteGuideEl.innerHTML = `
@@ -986,20 +982,12 @@
     askFoodBtn.classList.add("hidden");
 
     const coordsList = [`${origin.lng},${origin.lat}`, ...ordered.map((s) => `${s.lng},${s.lat}`)].join(";");
-    const lastSpot = ordered[ordered.length - 1];
-    const waypointsParam = ordered
-      .slice(0, -1)
-      .map((s) => `${s.lat},${s.lng}`)
-      .join("|");
-    const gmapsMultiUrl = `https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lng}&destination=${lastSpot.lat},${lastSpot.lng}&waypoints=${encodeURIComponent(waypointsParam)}&travelmode=driving`;
 
     routeBannerEl.classList.remove("hidden");
     setRouteMinimized(false);
     routeTitleEl.textContent = `🗺️ Day ${currentDay} Full Route (${ordered.length} spots)`;
     routeStatsEl.innerHTML = `<span class="stat-chip stat-chip-muted">Connecting ${ordered.length} spots...</span>`;
     routeErrorEl.classList.add("hidden");
-    gmapsBackupBtn.href = gmapsMultiUrl;
-    gmapsTrafficBtn.href = `https://www.google.com/maps/@${origin.lat},${origin.lng},14z/data=!5m1!1e1`;
 
     const url = `${ROUTE_URLS.ride}${coordsList}?overview=full&geometries=geojson`;
     try {
