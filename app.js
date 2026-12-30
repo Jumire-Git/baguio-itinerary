@@ -1095,9 +1095,17 @@
       .sort((a, b) => a.distKm - b.distKm);
 
     let activeCat = "all";
+    let foodQuery = "";
 
     const html = `
       <div class="picker-controls">
+        <input
+          type="search"
+          id="food-search-input"
+          class="picker-search-input"
+          placeholder="🔍 Search kainan, coffee, pizza, fast food..."
+          aria-label="Search food places"
+        />
         <div class="picker-filter-row">
           <button type="button" class="filter-chip active" data-food-cat="all">All</button>
           <button type="button" class="filter-chip" data-food-cat="coffee">☕ Coffee</button>
@@ -1111,13 +1119,20 @@
 
     openSheet(`🍽️ Near ${spot.name}`, html);
 
+    const foodSearchInput = document.getElementById("food-search-input");
     const catBtns = sheetBody.querySelectorAll("[data-food-cat]");
     const listEl = document.getElementById("food-results-list");
 
     function renderFoodList() {
+      const q = foodQuery.trim().toLowerCase();
       const filtered = allFood
-        .filter((f) => activeCat === "all" || f.foodCategory === activeCat)
-        .slice(0, activeCat === "all" ? 3 : 5);
+        .filter((f) => {
+          if (activeCat !== "all" && f.foodCategory !== activeCat) return false;
+          if (!q) return true;
+          const haystack = `${f.name} ${f.tag || ""} ${f.photoTip || ""}`.toLowerCase();
+          return haystack.includes(q);
+        })
+        .slice(0, q ? 20 : activeCat === "all" ? 3 : 6);
 
       if (filtered.length === 0) {
         listEl.innerHTML = `<div class="empty-day-msg">No kainan in this category.</div>`;
@@ -1167,6 +1182,11 @@
         });
       });
     }
+
+    foodSearchInput.addEventListener("input", () => {
+      foodQuery = foodSearchInput.value;
+      renderFoodList();
+    });
 
     catBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
