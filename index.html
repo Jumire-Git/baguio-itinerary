@@ -14,23 +14,26 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Compact Top Header with Tara Plano Button -->
+    <!-- Mobile-Friendly 2-Row Compact Header -->
     <header class="top-bar">
-      <button type="button" id="menu-btn" class="tara-plano-btn" aria-label="Open Tara Plano menu" aria-expanded="false">
-        📋 Tara Plano
-      </button>
-
-      <div class="header-center">
-        <h1>🌲 Baguio Trip</h1>
-        <span id="day-theme" class="day-theme">Day 1 • Walk lang near condo</span>
-      </div>
-
-      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-        <button type="button" id="spots-pill-btn" class="count-pill">
-          0 spots
+      <div class="top-bar-main">
+        <button type="button" id="menu-btn" class="tara-plano-btn" aria-label="Open Tara Plano menu" aria-expanded="false">
+          📋 Tara Plano
         </button>
+
+        <div class="header-center">
+          <h1>🌲 Baguio Trip</h1>
+        </div>
+
         <button type="button" id="header-guide-btn" class="header-help-btn" aria-label="Open Quick Guide">
           ?
+        </button>
+      </div>
+
+      <div class="top-bar-sub">
+        <span id="day-theme" class="day-theme">Day 1 • Walk lang near condo</span>
+        <button type="button" id="spots-pill-btn" class="count-pill">
+          0 spots
         </button>
       </div>
     </header>

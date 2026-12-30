@@ -46,28 +46,43 @@ body {
   position: relative;
 }
 
-/* Compact Top Header */
+/* Mobile-Friendly 2-Row Compact Header */
 .top-bar {
   background: linear-gradient(160deg, var(--pine-dark) 0%, var(--pine-mid) 100%);
   color: #ffffff;
-  padding: 10px 12px;
+  padding: 8px 12px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  gap: 6px;
   box-shadow: var(--shadow-sm);
   z-index: 20;
   flex-shrink: 0;
 }
 
+.top-bar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.top-bar-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
 .tara-plano-btn {
-  min-height: 48px;
+  min-height: 44px;
   padding: 6px 12px;
   border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 12px;
+  border-radius: 11px;
   background-color: #ffffff;
   color: var(--pine-dark);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -82,18 +97,21 @@ body {
 .header-center {
   flex: 1;
   min-width: 0;
+  text-align: center;
 }
 
 .header-center h1 {
   margin: 0;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .day-theme {
   display: block;
   font-size: 14px;
+  font-weight: 600;
   color: #d8f3dc;
   white-space: nowrap;
   overflow: hidden;
@@ -101,14 +119,14 @@ body {
 }
 
 .count-pill {
-  min-height: 48px;
-  padding: 6px 12px;
-  border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
@@ -116,12 +134,12 @@ body {
 
 .header-help-btn {
   width: 44px;
-  height: 48px;
-  border-radius: 12px;
+  height: 44px;
+  border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.32);
   color: #ffffff;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
