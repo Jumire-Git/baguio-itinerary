@@ -801,6 +801,16 @@ body {
   margin-top: 10px;
 }
 
+.picker-sticky-actions {
+  position: sticky;
+  bottom: -14px;
+  background-color: var(--cream-bg);
+  padding: 10px 0 calc(6px + env(safe-area-inset-bottom));
+  margin-top: 8px;
+  border-top: 2px solid var(--border);
+  z-index: 5;
+}
+
 .sheet-actions-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

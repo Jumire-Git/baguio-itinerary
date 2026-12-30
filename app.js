@@ -493,7 +493,7 @@
         </div>
       </div>
       <div id="picker-list" class="picker-list"></div>
-      <div class="sheet-actions">
+      <div class="sheet-actions picker-sticky-actions">
         <button type="button" id="picker-reset-btn" class="btn btn-outline">🗑️ Clear Day</button>
         <button type="button" id="picker-done-btn" class="btn btn-primary">✓ Done</button>
       </div>
