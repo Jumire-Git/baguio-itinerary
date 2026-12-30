@@ -190,6 +190,14 @@ body {
   overflow-y: auto;
 }
 
+.route-banner.minimized {
+  padding: 10px 12px;
+}
+
+.route-banner.minimized .route-stats {
+  margin-top: 4px;
+}
+
 .route-banner-top {
   display: flex;
   justify-content: space-between;

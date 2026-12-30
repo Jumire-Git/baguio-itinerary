@@ -63,6 +63,8 @@
   const condoBtn = document.getElementById("condo-btn");
 
   const routeBannerEl = document.getElementById("route-banner");
+  const routeBodyEl = document.getElementById("route-body");
+  const toggleRouteBtn = document.getElementById("toggle-route-btn");
   const routeTitleEl = document.getElementById("route-title");
   const routeStatsEl = document.getElementById("route-stats");
   const routeModeBtns = document.querySelectorAll("[data-switch-mode]");
@@ -784,6 +786,17 @@
     });
   }
 
+  function setRouteMinimized(minimized) {
+    routeBannerEl.classList.toggle("minimized", minimized);
+    routeBodyEl.classList.toggle("hidden", minimized);
+    toggleRouteBtn.textContent = minimized ? "▴ Show" : "▾ Hide";
+  }
+
+  toggleRouteBtn.addEventListener("click", () => {
+    const isMin = routeBannerEl.classList.contains("minimized");
+    setRouteMinimized(!isMin);
+  });
+
   function clearRoute() {
     if (routeLayer) {
       map.removeLayer(routeLayer);
@@ -791,6 +804,7 @@
     }
     activeRouteTarget = null;
     highlightActiveCard(null);
+    setRouteMinimized(false);
     routeBannerEl.classList.add("hidden");
     commuteGuideEl.classList.add("hidden");
     routeErrorEl.classList.add("hidden");
@@ -837,6 +851,7 @@
     const routeModeSwitchEl = document.getElementById("route-mode-switch");
     if (routeModeSwitchEl) routeModeSwitchEl.classList.remove("hidden");
 
+    setRouteMinimized(false);
     routeBannerEl.classList.remove("hidden");
     routeTitleEl.textContent = `${modeLabel} → ${destination.name}`;
     routeStatsEl.innerHTML = `<span class="stat-chip stat-chip-muted">Loading route...</span>`;
@@ -979,6 +994,7 @@
     const gmapsMultiUrl = `https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lng}&destination=${lastSpot.lat},${lastSpot.lng}&waypoints=${encodeURIComponent(waypointsParam)}&travelmode=driving`;
 
     routeBannerEl.classList.remove("hidden");
+    setRouteMinimized(false);
     routeTitleEl.textContent = `🗺️ Day ${currentDay} Full Route (${ordered.length} spots)`;
     routeStatsEl.innerHTML = `<span class="stat-chip stat-chip-muted">Connecting ${ordered.length} spots...</span>`;
     routeErrorEl.classList.add("hidden");

@@ -49,29 +49,34 @@
             <strong id="route-title">Route</strong>
             <div id="route-stats" class="route-stats"></div>
           </div>
-          <button type="button" id="clear-route-btn" class="btn-small-close">✕ Close</button>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button type="button" id="toggle-route-btn" class="btn-small-close">▾ Hide</button>
+            <button type="button" id="clear-route-btn" class="btn-small-close">✕ Close</button>
+          </div>
         </div>
 
-        <div id="route-mode-switch" class="route-mode-switch">
-          <button type="button" class="mode-pill" data-switch-mode="walk">🚶 Lakad</button>
-          <button type="button" class="mode-pill" data-switch-mode="jeep">🚌 Jeep</button>
-          <button type="button" class="mode-pill" data-switch-mode="ride">🚕 Taxi</button>
-        </div>
+        <div id="route-body">
+          <div id="route-mode-switch" class="route-mode-switch">
+            <button type="button" class="mode-pill" data-switch-mode="walk">🚶 Lakad</button>
+            <button type="button" class="mode-pill" data-switch-mode="jeep">🚌 Jeep</button>
+            <button type="button" class="mode-pill" data-switch-mode="ride">🚕 Taxi</button>
+          </div>
 
-        <div id="commute-guide" class="commute-guide hidden"></div>
+          <div id="commute-guide" class="commute-guide hidden"></div>
 
-        <p id="route-error" class="route-error hidden"></p>
+          <p id="route-error" class="route-error hidden"></p>
 
-        <div class="route-actions">
-          <a id="gmaps-backup-btn" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">
-            🗺️ Open in Google Maps
-          </a>
-          <a id="gmaps-traffic-btn" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">
-            🚦 Live Traffic (Google Maps)
-          </a>
-          <button type="button" id="ask-food-btn" class="btn btn-accent hidden">
-            🍽️ Find Food Nearby
-          </button>
+          <div class="route-actions">
+            <a id="gmaps-backup-btn" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+              🗺️ Open in Google Maps
+            </a>
+            <a id="gmaps-traffic-btn" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+              🚦 Live Traffic (Google Maps)
+            </a>
+            <button type="button" id="ask-food-btn" class="btn btn-accent hidden">
+              🍽️ Find Food Nearby
+            </button>
+          </div>
         </div>
       </section>
     </main>
